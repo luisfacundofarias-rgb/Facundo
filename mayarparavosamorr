@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Mi Amor</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9ec4 0%, #d98cff 50%, #ffb6f9 100%);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+    .container {
+      max-width: 700px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      backdrop-filter: blur(6px);
+      animation: fadeIn 1.2s ease;
+      z-index: 2;
+      position: relative;
+    }
+    h1, p {
+      margin-bottom: 20px;
+      color: #4a145d;
+    }
+    button {
+      padding: 12px 20px;
+      background: #d86bff;
+      border: none;
+      color: white;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #a23bcc;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* corazones animados */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: #ff4d6d;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="page">
+    <h1>Hola AMOR ❤️</h1>
+    <p>Te hice esto para vos, Mayara.</p>
+    <button onclick="nextPage(1)">Siguiente</button>
+  </div>
+
+  <script>
+    const pages = [
+      `
+        <h1>Antes de nada...</h1>
+        <p>Antes solo quería tomar un momento para recordarte lo mucho que significas para mí. Cada día a tu lado es un regalo y no puedo evitar maravillarme con la persona increíble que eres. Tu sonrisa ilumina mi mundo y tu risa es la melodía más hermosa que he escuchado. Eres mi refugio, mi compañera y mi más grande aventura. Gracias por ser tú y por hacer mi vida mucho más hermosa. Te amo con todo mi corazón.</p>
+        <button onclick="nextPage(2)">Siguiente</button>
+      `,
+      `
+        <h1>Mi amor 💕</h1>
+        <p>Mi amor,<br><br>No hay palabras para describir la belleza que veo en ti. No solo me refiero a tu apariencia, aunque eres la mujer más hermosa que mis ojos han visto. Hablo de la belleza de tu alma, de la bondad de tu corazón y de la fuerza que tienes. Eres increíble por dentro y por fuera. Cada día me enamoro más de ti. Este sentimiento no se desvanece, sino que se hace más profundo y fuerte con el tiempo. Quiero que sepas que pase lo que pase, mi amor por ti nunca terminará. Siempre estaré aquí, a tu lado, enamorado de ti.</p>
+        <button onclick="nextPage(3)">Siguiente</button>
+      `,
+      `
+        <h1>Algo especial para ti 🌹</h1>
+        <p>Perdón, no soy muy bueno en estas cosas, pero quería hacerte algo especial y espero que te haya gustado.</p>
+        <button onclick="nextPage(0)">Volver al inicio</button>
+      `
+    ];
+
+    function nextPage(index) {
+      const page = document.getElementById('page');
+      page.style.animation = "fadeIn 1.2s ease";
+      if(index === 0) {
+        page.innerHTML = `<h1>Hola AMOR ❤️</h1><p>Te hice esto para vos, Mayara.</p><button onclick=\"nextPage(1)\">Siguiente</button>`;
+      } else {
+        page.innerHTML = pages[index-1];
+      }
+    }
+
+    // corazones flotando
+    function createHeart(){
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (20 + Math.random()*20) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(()=>{heart.remove();},6000);
+    }
+    setInterval(createHeart, 800);
+  </script>
+</body>
+</html>
